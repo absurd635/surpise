@@ -1,0 +1,450 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Quicksand', sans-serif;
+    background: linear-gradient(135deg, #ffc0b5 0%, #ffd4cc 100%);
+    color: white;
+    min-height: 100vh;
+    overflow: hidden;
+}
+
+h1, h2, .heading-font {
+    font-family: 'Dancing Script', cursive;
+}
+
+p, span, button, div {
+    font-family: 'Poppins', sans-serif;
+}
+
+/* 🎵 Tombol Musik */
+.music-btn {
+    position: fixed;
+    top: 20px;
+    right: 20px;
+    background: rgba(255,255,255,0.25);
+    border: 1px solid rgba(255,255,255,0.4);
+    border-radius: 50%;
+    width: 50px;
+    height: 50px;
+    font-size: 22px;
+    color: white;
+    cursor: pointer;
+    z-index: 999;
+    backdrop-filter: blur(10px);
+    transition: all 0.3s ease;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+.music-btn:hover {
+    background: rgba(255,255,255,0.4);
+    transform: scale(1.1);
+}
+.music-btn.playing {
+    animation: pulse 1.5s infinite;
+}
+@keyframes pulse {
+    0%,100% { box-shadow: 0 0 0 rgba(255,255,255,0.4); }
+    50% { box-shadow: 0 0 15px rgba(255,255,255,0.6); }
+}
+
+.page {
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 25px;
+    text-align: center;
+    opacity: 0;
+    transform: translateY(30px) scale(0.95);
+    transition: all 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+    position: absolute;
+    width: 100%;
+    height: 100vh;
+    top: 0;
+    left: 0;
+    pointer-events: none;
+}
+
+.page.active {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+    pointer-events: auto;
+}
+
+/* PIN Page */
+.pin-container {
+    width: 100%;
+    max-width: 380px;
+}
+
+.pin-container h1 {
+    font-size: 32px;
+    margin-bottom: 10px;
+    letter-spacing: 1px;
+}
+
+.pin-container p {
+    font-size: 14px;
+    opacity: 0.85;
+    margin-bottom: 30px;
+    font-weight: 300;
+}
+
+.pin-dots {
+    display: flex;
+    justify-content: center;
+    gap: 16px;
+    margin-bottom: 30px;
+}
+
+.dot {
+    width: 16px;
+    height: 16px;
+    border: 2px solid white;
+    border-radius: 50%;
+    transition: all 0.3s ease;
+    box-shadow: 0 0 0 rgba(255,255,255,0);
+}
+
+.dot.active {
+    background: white;
+    box-shadow: 0 0 15px rgba(255,255,255,0.8);
+    transform: scale(1.2);
+}
+
+.keypad {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 15px;
+}
+
+.key {
+    height: 60px;
+    border: 1px solid rgba(255,255,255,0.6);
+    border-radius: 50%;
+    background: rgba(255,255,255,0.1);
+    color: white;
+    font-size: 20px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    backdrop-filter: blur(5px);
+    font-weight: 500;
+}
+
+.key:hover {
+    background: rgba(255,255,255,0.25);
+    transform: scale(1.08);
+    border-color: white;
+}
+
+.key:active {
+    background: rgba(255,255,255,0.35);
+    transform: scale(0.95);
+}
+
+.clear {
+    border-radius: 30px;
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 0.5px;
+}
+
+/* Opening Page */
+.opening {
+    width: 100%;
+    max-width: 430px;
+}
+
+.opening .small {
+    font-size: 12px;
+    letter-spacing: 4px;
+    text-transform: uppercase;
+    opacity: 0.8;
+    font-weight: 400;
+}
+
+.opening h1 {
+    font-size: 52px;
+    margin: 25px 0;
+    line-height: 1.2;
+}
+
+.opening h1 span {
+    display: block;
+    font-size: 30px;
+    margin-top: 10px;
+    opacity: 0.9;
+}
+
+.opening p {
+    font-size: 15px;
+    line-height: 2;
+    font-weight: 400;
+}
+
+/* Button */
+.btn {
+    border: none;
+    background: linear-gradient(135deg, #ef5278 0%, #d64066 100%);
+    color: white;
+    padding: 15px 35px;
+    border-radius: 50px;
+    margin-top: 30px;
+    cursor: pointer;
+    font-weight: 600;
+    font-size: 15px;
+    box-shadow: 0 8px 25px rgba(239, 82, 120, 0.35);
+    transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+    letter-spacing: 0.5px;
+}
+
+.btn:hover {
+    transform: translateY(-3px) scale(1.05);
+    box-shadow: 0 12px 35px rgba(239, 82, 120, 0.45);
+    background: linear-gradient(135deg, #f05f80 0%, #e04a70 100%);
+}
+
+.btn:active {
+    transform: translateY(0) scale(0.98);
+}
+
+/* Letter Page */
+.letter {
+    width: 100%;
+    max-width: 420px;
+    background: linear-gradient(180deg, #fffaf5 0%, #fff5eb 100%);
+    color: #5a4a4a;
+    padding: 40px 30px;
+    border-radius: 16px;
+    box-shadow: 0 20px 50px rgba(88, 68, 68, 0.15);
+}
+
+.letter h2 {
+    font-size: 26px;
+    font-style: italic;
+    margin-bottom: 25px;
+    color: #b85c5c;
+}
+
+.letter p {
+    text-align: left;
+    font-size: 15px;
+    line-height: 2;
+    margin-bottom: 15px;
+    font-weight: 400;
+}
+
+.letter .center {
+    text-align: center;
+    font-size: 24px;
+    color: #ef5278;
+    margin-top: 25px;
+    font-weight: 600;
+}
+
+/* Love Cards Page */
+.love-section {
+    width: 100%;
+    max-width: 440px;
+}
+
+.love-section h2 {
+    font-size: 34px;
+    margin-bottom: 12px;
+}
+
+.love-section > p {
+    font-size: 15px;
+    line-height: 1.8;
+    margin-bottom: 30px;
+    opacity: 0.9;
+}
+
+.cards {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 15px;
+}
+
+.card {
+    background: rgba(255, 255, 255, 0.2);
+    border: 1px solid rgba(255, 255, 255, 0.35);
+    border-radius: 20px;
+    padding: 25px 15px;
+    backdrop-filter: blur(12px);
+    transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.card:hover {
+    transform: translateY(-8px) scale(1.03);
+    background: rgba(255, 255, 255, 0.3);
+    box-shadow: 0 15px 30px rgba(0,0,0,0.1);
+}
+
+.card .emoji {
+    font-size: 32px;
+    margin-bottom: 12px;
+}
+
+.card h3 {
+    font-size: 16px;
+    margin-bottom: 8px;
+    font-weight: 600;
+}
+
+.card p {
+    font-size: 12px;
+    line-height: 1.6;
+    opacity: 0.9;
+    font-weight: 400;
+}
+
+/* Memories Page */
+.memories {
+    width: 100%;
+    max-width: 440px;
+}
+
+.memories h2 {
+    font-size: 36px;
+    margin-bottom: 20px;
+}
+
+.memory-box {
+    padding: 30px;
+    background: rgba(255, 255, 255, 0.18);
+    border-radius: 24px;
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    backdrop-filter: blur(10px);
+}
+
+.memory-box p {
+    font-size: 15px;
+    line-height: 2;
+    font-weight: 400;
+}
+
+.memory-icons {
+    font-size: 40px;
+    margin-bottom: 18px;
+}
+
+/* Final Page */
+.final {
+    width: 100%;
+    max-width: 440px;
+}
+
+.heart-big {
+    font-size: 80px;
+    animation: heartbeat 1.3s infinite;
+    filter: drop-shadow(0 0 20px rgba(255,255,255,0.5));
+}
+
+@keyframes heartbeat {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.15); }
+}
+
+.final h1 {
+    font-size: 42px;
+    margin: 25px 0;
+}
+
+.final h2 {
+    font-size: 28px;
+    color: #fff;
+    text-shadow: 0 2px 10px rgba(0,0,0,0.1);
+}
+
+.final p {
+    font-size: 15px;
+    line-height: 2;
+    font-weight: 400;
+}
+
+/* Popup */
+.popup-bg {
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.45);
+    display: none;
+    justify-content: center;
+    align-items: center;
+    padding: 25px;
+    z-index: 100;
+    backdrop-filter: blur(6px);
+}
+
+.popup-bg.show {
+    display: flex;
+}
+
+.popup {
+    background: linear-gradient(180deg, #fffaf5 0%, #fff5eb 100%);
+    color: #5a4a4a;
+    width: 100%;
+    max-width: 370px;
+    padding: 40px 30px;
+    border-radius: 24px;
+    text-align: center;
+    animation: popup 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+    box-shadow: 0 25px 60px rgba(0,0,0,0.2);
+}
+
+@keyframes popup {
+    from {
+        transform: scale(0.7) translateY(30px);
+        opacity: 0;
+    }
+    to {
+        transform: scale(1) translateY(0);
+        opacity: 1;
+    }
+}
+
+.popup-heart {
+    font-size: 50px;
+    margin-bottom: 20px;
+    animation: heartbeat 1.5s infinite;
+}
+
+.popup h2 {
+    margin-bottom: 15px;
+    font-size: 28px;
+    color: #b85c5c;
+}
+
+.popup p {
+    font-size: 14px;
+    line-height: 1.8;
+}
+
+/* Floating Hearts */
+.heart {
+    position: fixed;
+    bottom: -40px;
+    pointer-events: none;
+    font-size: 22px;
+    animation: float 7s linear forwards;
+    opacity: 0;
+    z-index: 0;
+    filter: drop-shadow(0 2px 4px rgba(0,0,0,0.1));
+}
+
+@keyframes float {
+    0% {
+        transform: translateY(0) rotate(0);
+        opacity: 0;
+    }
+    15% { opacity: 0.8; }
+    100% {
+        transform: translateY(-110vh) rotate(360deg);
+        opacity: 0;
+    }
+}
