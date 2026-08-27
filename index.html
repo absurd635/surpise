@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Surprise For My Girlfriend 🤍</title>
+    <!-- Font Google -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@500;600;700&family=Poppins:wght@300;400;500;600&family=Quicksand:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <!-- CSS -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- Audio Latar -->
+    <audio id="bgMusic" loop preload="auto">
+        <source src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3" type="audio/mpeg">
+    
+
+    <!-- Tombol Musik -->
+    <button class="music-btn" id="musicToggle">🔇</button>
+
+    <!-- PIN Page -->
+    <section class="page active" id="pinPage">
+        <div class="pin-container">
+            <h1>🤍 Surprise For My Girlfriend</h1>
+            <p>Enter the secret PIN to continue...</p>
+            <div class="pin-dots">
+                <div class="dot"></div>
+                <div class="dot"></div>
+                <div class="dot"></div>
+                <div class="dot"></div>
+                <div class="dot"></div>
+                <div class="dot"></div>
+            </div>
+            <div class="keypad">
+                <button class="key" data-num="1">1</button>
+                <button class="key" data-num="2">2</button>
+                <button class="key" data-num="3">3</button>
+                <button class="key" data-num="4">4</button>
+                <button class="key" data-num="5">5</button>
+                <button class="key" data-num="6">6</button>
+                <button class="key" data-num="7">7</button>
+                <button class="key" data-num="8">8</button>
+                <button class="key" data-num="9">9</button>
+                <button class="key clear" id="clearBtn">CLEAR</button>
+                <button class="key" data-num="0">0</button>
+                <button class="key clear" id="enterBtn">ENTER</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Opening Page -->
+    <section class="page" id="openingPage">
+        <div class="opening">
+            <div class="small">A little surprise for</div>
+            <h1>My Girlfriend 🤍<span>My Sayang</span></h1>
+            <p>
+                Hai, Sayang...<br><br>
+                Aku bikin sesuatu kecil buat kamu. Bukan karena ada hari spesial,
+                tapi karena kamu sendiri adalah sesuatu yang spesial buat aku.
+            </p>
+            <button class="btn" data-next="letterPage">Open My Message 💌</button>
+        </div>
+    </section>
+
+    <!-- Letter Page -->
+    <section class="page" id="letterPage">
+        <div class="letter">
+            <h2>Dear, Sayang 🤍</h2>
+            <p>Aku cuma mau bilang terima kasih karena sampai sekarang kamu masih ada di samping aku.</p>
+            <p>Terima kasih sudah menjadi bagian dari hari-hariku. Dari hal kecil sampai hal yang mungkin nggak akan pernah aku lupakan.</p>
+            <p>Aku sadar hubungan kita nggak selalu sempurna. Kadang ada salah paham, kadang ada hari yang kurang baik.</p>
+            <p>Tapi dari semuanya itu, aku tetap bersyukur karena orang yang aku jalani semua ini bersamanya adalah kamu.</p>
+            <p>Dan kalau aku diberi kesempatan untuk mengulang semuanya dari awal...</p>
+            <p class="center">Aku tetap akan memilih kamu. 🤍</p>
+            <button class="btn" data-next="lovePage">Continue 🤍</button>
+        </div>
+    </section>
+
+    <!-- Love Cards Page -->
+    <section class="page" id="lovePage">
+        <div class="love-section">
+            <h2>Things I Love About You 🤍</h2>
+            <p>Mungkin kamu nggak sadar, tapi ada banyak hal kecil tentang kamu yang aku suka.</p>
+            <div class="cards">
+                <div class="card">
+                    <div class="emoji">😊</div>
+                    <h3>Senyummu</h3>
+                    <p>Entah kenapa senyum kamu selalu bisa bikin mood aku jadi lebih baik.</p>
+                </div>
+                <div class="card">
+                    <div class="emoji">🫶</div>
+                    <h3>Perhatianmu</h3>
+                    <p>Hal-hal kecil yang kamu lakukan selalu punya arti besar buat aku.</p>
+                </div>
+                <div class="card">
+                    <div class="emoji">🥺</div>
+                    <h3>Manjamu</h3>
+                    <p>Walaupun kadang bikin gemas, sebenarnya aku suka banget.</p>
+                </div>
+                <div class="card">
+                    <div class="emoji">🤍</div>
+                    <h3>Dirimu</h3>
+                    <p>Aku suka kamu bukan karena kamu sempurna, tapi karena kamu adalah kamu.</p>
+                </div>
+            </div>
+            <button class="btn" data-next="memoryPage">Next 🤍</button>
+        </div>
+    </section>
+
+    <!-- Memories Page -->
+    <section class="page" id="memoryPage">
+        <div class="memories">
+            <h2>Our Little Story 📖</h2>
+            <div class="memory-box">
+                <div class="memory-icons">💕 ✨ 🤍</div>
+                <p>Dari pertama kali kita saling kenal, sampai akhirnya kita bisa sejauh ini...</p>
+                <br>
+                <p>Banyak hal sudah kita lewati. Banyak tawa, cerita, drama, bahkan mungkin beberapa momen yang bikin kita kesal.</p>
+                <br>
+                <p>Tapi semua itu sekarang menjadi bagian dari cerita kita.</p>
+                <br>
+                <p>Dan aku masih ingin menulis banyak halaman lagi...</p>
+            </div>
+            <button class="btn" data-next="finalPage">One Last Thing 💌</button>
+        </div>
+    </section>
+
+    <!-- Final Page -->
+    <section class="page" id="finalPage">
+        <div class="final">
+            <div class="heart-big">🤍</div>
+            <h1>I Love You 🤍</h1>
+            <p>Aku nggak tahu akan ada berapa banyak hari yang akan kita lewati bersama.</p>
+            <br>
+            <p>Tapi selama masih ada kesempatan, aku ingin terus membuat kenangan bersama kamu.</p>
+            <br>
+            <p>Karena kalau aku boleh memilih sekali lagi...</p>
+            <br>
+            <h2>Aku tetap memilih kamu. 🤍</h2>
+            <button class="btn" id="surpriseBtn">Open Your Surprise 🎁</button>
+        </div>
+    </section>
+
+    <!-- Popup -->
+    <div class="popup-bg" id="popup">
+        <div class="popup">
+            <div class="popup-heart">🤍</div>
+            <h2>I Love You, Qila</h2>
+            <p>Terima kasih sudah menjadi seseorang yang begitu berarti dalam hidup aku.</p>
+            <br>
+            <p>Semoga kita bisa terus bersama, terus ketawa bareng, terus berantem kecil, terus baikan, dan terus menciptakan cerita baru.</p>
+            <br>
+            <strong>You are my favorite person. 🤍</strong>
+            <br><br>
+            <button class="btn" id="closePopupBtn">Close 🤍</button>
+        </div>
+    </div>
+
+    <!-- JavaScript -->
+    <script src="script.js"></script>
+</body>
+</html>
